@@ -82,3 +82,4 @@ upstream/xfs-incorrect-directory-data-boundary-check.patch
 upstream/xfs-fix-directory-extend-parsing.patch
 network/rhboot-http-message-field-size.patch
 skip-drivemap-for-windows-8.patch
+hide-os-prober-menu-entries.patch
