@@ -1,0 +1,32 @@
+From: Pascal Hambourg <pascal@plouf.fr.eu.org>
+Date: Fri, 8 Sep 2023 12:11:09 +0200
+Subject: [PATCH] grub.d/30_os-prober: Skip drivemap for Windows 8
+ to 19, Server 2012 and later
+
+If Windows Vista, Seven and Server 2008 do not need drivemap,
+then later versions using bootmgr too should not need it either.
+
+Check up to Windows 19 because distinguishing 20 from 2000
+requires more complex logic. Hopefully Windows will drop
+BIOS/legacy boot support before version 20.
+
+Patch-Name: skip-drivemap-for-windows-8.patch
+---
+ util/grub.d/30_os-prober.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
+index 62b259def..9b0f2ca63 100644
+--- a/util/grub.d/30_os-prober.in
++++ b/util/grub.d/30_os-prober.in
+@@ -182,7 +182,7 @@ EOF
+       fi
+ 
+       case ${LONGNAME} in
+-	Windows\ Vista*|Windows\ 7*|Windows\ Server\ 2008*)
++	Windows\ Vista*|Windows\ [781]*|Windows\ Server\ 2008*|Windows\ Server\ 20[1-9]*)
+ 	;;
+ 	*)
+ 	  cat << EOF
+-- 
+2.30.2
