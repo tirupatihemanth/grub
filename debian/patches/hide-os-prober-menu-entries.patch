@@ -1,0 +1,56 @@
+From: Pascal Hambourg <pascal@plouf.fr.eu.org>
+Date: Fri, 5 Jan 2024 00:47:36 +0100
+Subject: [PATCH] grub.d/30_os-prober: Conditionally show or hide chain and
+ efi menu entries
+
+Show 'chain' menu entries only if not booted in EFI mode.
+Show 'efi' menu entries only if booted in EFI mode.
+
+This allows os-prober to report EFI and BIOS legacy boot loaders
+regardless of the current boot mode on systems with both EFI and
+BIOS/legacy boot support.
+
+Patch-Name: hide-os-prober-menu-entries.patch
+---
+ util/grub.d/30_os-prober.in | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
+index 9b0f2ca63..05d480dde 100644
+--- a/util/grub.d/30_os-prober.in
++++ b/util/grub.d/30_os-prober.in
+@@ -170,6 +170,7 @@ for OS in ${OSPROBED} ; do
+ 
+ 	  onstr="$(gettext_printf "(on %s)" "${DEVICE}")"
+       cat << EOF
++if [ \$grub_platform != efi ]; then
+ menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' $CLASS --class os \$menuentry_id_option 'osprober-chain-$(grub_get_device_id "${DEVICE}")' {
+ EOF
+       save_default_entry | grub_add_tab
+@@ -194,6 +195,7 @@ EOF
+       cat <<EOF
+ 	chainloader +1
+ }
++fi
+ EOF
+     ;;
+     efi)
+@@ -203,6 +205,7 @@ EOF
+ 	DEVICE=${DEVICE%@*}
+ 	onstr="$(gettext_printf "(on %s)" "${DEVICE}")"
+       cat << EOF
++if [ \$grub_platform = efi ]; then
+ menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' $CLASS --class os \$menuentry_id_option 'osprober-efi-$(grub_get_device_id "${DEVICE}")' {
+ EOF
+       save_default_entry | sed -e "s/^/\t/"
+@@ -211,6 +214,7 @@ EOF
+       cat <<EOF
+ 	chainloader ${EFIPATH}
+ }
++fi
+ EOF
+     ;;
+     linux)
+-- 
+2.30.2
+
