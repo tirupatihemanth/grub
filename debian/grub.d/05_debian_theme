@@ -121,7 +121,7 @@ set_background_image(){
 	# the default colors since we've got no idea how the image looks like.
 	# If loading the background image fails, use the default theme.
 	echo "insmod ${reader}"
-	echo "if background_image `make_system_path_relative_to_its_root "${1}"`; then"
+	echo "if background_image \"`make_system_path_relative_to_its_root "${1}"`\"; then"
 	if [ -n "${2}" ]; then
 		echo "  set color_normal=${2}"
 	fi
