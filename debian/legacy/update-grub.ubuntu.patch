@@ -1,6 +1,6 @@
---- update-grub.orig	2011-03-17 14:32:24.000000000 +0000
-+++ update-grub	2012-09-06 22:38:51.498737000 +0100
-@@ -218,7 +218,7 @@
+--- update-grub.orig	2024-07-22 11:19:51.389538237 +0100
++++ update-grub	2024-07-22 11:20:36.289811906 +0100
+@@ -218,7 +218,7 @@ fi
  kopt="root=$linux_root_device ro"
  
  # Title
@@ -9,7 +9,7 @@
  
  # should update-grub remember the default entry
  updatedefaultentry="false"
-@@ -235,7 +235,7 @@
+@@ -235,7 +235,7 @@ grub_root_device=$(convert_default "$boo
  
  # additional options to use with the default boot option, but not with the
  # alternatives
@@ -18,7 +18,7 @@
  
  # should grub lock the old kernels
  	lockold="false"
-@@ -247,7 +247,7 @@
+@@ -247,7 +247,7 @@ grub_root_device=$(convert_default "$boo
  	xenkopt="console=tty0"
  
  # options to use with the alternative boot options
@@ -27,7 +27,7 @@
  
  # controls howmany kernels are listed in the config file,
  # this does not include the alternative kernels
-@@ -262,6 +262,13 @@
+@@ -262,6 +262,13 @@ grub_root_device=$(convert_default "$boo
  # stores the command line arguments
  	command_line_arguments=$1
  
@@ -41,7 +41,7 @@
  # read user configuration
  if test -f "/etc/default/grub" ; then
      . /etc/default/grub
-@@ -504,6 +511,12 @@
+@@ -504,6 +511,12 @@ write_kernel_entry()
  		local hypervisor_options; hypervisor_options=$1; shift
  	fi
  
@@ -54,7 +54,7 @@
  	echo -n "title		" >> $buffer
  
  	if [ -n "$hypervisor" ]; then
-@@ -512,7 +525,12 @@
+@@ -512,7 +525,12 @@ write_kernel_entry()
  
  	echo -n "$title" >> $buffer
  	if [ -n "$kernel_version" ]; then
@@ -68,7 +68,7 @@
  	fi
  	if [ -n "$recovery_desc" ]; then
  		echo -n " $recovery_desc" >> $buffer
-@@ -528,7 +546,7 @@
+@@ -528,7 +546,7 @@ write_kernel_entry()
  	echo "lock" >> $buffer
  	fi
  
@@ -77,7 +77,7 @@
  
  	echo -n "kernel		"  >> $buffer
  	if [ -n "$hypervisor" ]; then
-@@ -557,6 +575,10 @@
+@@ -557,6 +575,10 @@ write_kernel_entry()
  		echo "$initrd" >> $buffer
  	fi
  
@@ -88,7 +88,7 @@
  	if test x"$savedefault" = x"true" ; then
  		echo "savedefault" >> $buffer
  	fi
-@@ -701,7 +723,7 @@
+@@ -701,7 +723,7 @@ echo >> $buffer
  echo "## altoption boot targets option" >> $buffer
  echo "## multiple altoptions lines are allowed" >> $buffer
  echo "## e.g. altoptions=(extra menu suffix) extra boot options" >> $buffer
@@ -97,7 +97,7 @@
  
  if ! grep -q "^# altoptions" $menu ; then
  	echo "# altoptions=$altoptions" >> $buffer
-@@ -846,13 +868,18 @@
+@@ -846,13 +868,18 @@ fi
  ## heres where we start writing out the kernel entries
  counter=0
  
@@ -106,9 +106,9 @@
 +*)		grub_root_type='uuid' ;;
 +esac
 +
- grub2name="${kernel_dir}/grub/core.img"
+ grub2name="${kernel_dir}/grub/i386-pc/core.img"
  if [ "$LET_US_TRY_GRUB_2" = "true" ] \
-   && test -f /boot/grub/core.img ; then
+   && test -f /boot/grub/i386-pc/core.img ; then
  	echo "Found GRUB 2: $grub2name" >&2
  	cat >> $buffer << EOF
  title		Chainload into GRUB 2
