@@ -73,6 +73,7 @@ upstream/acpi-Fix-out-of-bounds-access-in-grub_acpi_xsdt_find_tabl.patch
 install-signed.patch
 grub-install-extra-removable.patch
 grub-install-removable-shim.patch
+rescue-iso-deterministic.patch
 cve-2025-jan/misc-Implement-grub_strlcpy.patch
 cve-2025-jan/fs-ufs-Fix-a-heap-OOB-write.patch
 cve-2025-jan/fs-hfs-Fix-stack-OOB-write-with-grub_strcpy.patch
