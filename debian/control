@@ -647,7 +647,7 @@ Description: GRand Unified Bootloader, version 2 (ARM64 UEFI signing template)
 
 Package: grub-efi-riscv64-bin
 Architecture: any-riscv64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (>= 2.02~beta2-9), grub-efi-riscv64-unsigned
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version}), grub-efi-riscv64-unsigned
 Recommends: efibootmgr [linux-any], grub-efi-riscv64-unsigned
 Multi-Arch: foreign
 XB-Efi-Vendor: ${efi:Vendor}
@@ -669,7 +669,7 @@ Description: GRand Unified Bootloader, version 2 (riscv64 UEFI modules)
 
 Package: grub-efi-riscv64-unsigned
 Architecture: any-riscv64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (>= 2.02~beta2-9)
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
 Multi-Arch: foreign
 XB-Efi-Vendor: ${efi:Vendor}
 Description: GRand Unified Bootloader, version 2 (riscv64 UEFI images)
@@ -700,7 +700,7 @@ Description: GRand Unified Bootloader, version 2 (riscv64 UEFI debug files)
 Package: grub-efi-riscv64
 Architecture: any-riscv64
 Pre-Depends: ${misc:Pre-Depends}
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (>= 2.02~beta2-9), grub-efi-riscv64-bin (= ${binary:Version}), ucf
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-riscv64-bin (= ${binary:Version}), ucf
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (riscv64 UEFI version)
  GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
@@ -718,7 +718,7 @@ Description: GRand Unified Bootloader, version 2 (riscv64 UEFI version)
 
 Package: grub-efi-loong64-bin
 Architecture: any-loong64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (>= 2.02~beta2-9)
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
 Recommends: efibootmgr [linux-any], grub-efi-loong64-unsigned
 Multi-Arch: foreign
 XB-Efi-Vendor: ${efi:Vendor}
@@ -740,7 +740,7 @@ Description: GRand Unified Bootloader, version 2 (loong64 UEFI modules)
 
 Package: grub-efi-loong64-unsigned
 Architecture: any-loong64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (>= 2.02~beta2-9)
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
 Recommends: efibootmgr [linux-any]
 Multi-Arch: foreign
 XB-Efi-Vendor: ${efi:Vendor}
@@ -772,7 +772,7 @@ Description: GRand Unified Bootloader, version 2 (loong64 UEFI debug files)
 Package: grub-efi-loong64
 Architecture: any-loong64
 Pre-Depends: ${misc:Pre-Depends}
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (>= 2.02~beta2-9), grub-efi-loong64-bin (= ${binary:Version}), grub-efi-loong64-unsigned (= ${binary:Version}), ucf
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-loong64-bin (= ${binary:Version}), grub-efi-loong64-unsigned (= ${binary:Version}), ucf
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (loong64 UEFI version)
  GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
