@@ -100,10 +100,6 @@ else
 FLICKER_FREE_BOOT := yes
 endif
 confflags += --enable-ubuntu-recovery
-else ifeq (yes,$(shell dpkg-vendor --derives-from Tanglu && echo yes))
-DEFAULT_CMDLINE := quiet splash
-DEFAULT_TIMEOUT := 10
-FLICKER_FREE_BOOT := yes
 else
 DEFAULT_CMDLINE := quiet
 DEFAULT_TIMEOUT := 5
