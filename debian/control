@@ -12,18 +12,17 @@ Build-Depends: debhelper-compat (= 13),
  po-debconf,
  help2man,
  texinfo,
- gcc-multilib [i386 kopensolaris-i386 any-amd64 any-ppc64 any-sparc],
+ gcc-multilib [i386 any-amd64 any-ppc64 any-sparc],
  xfonts-unifont,
  libfreetype6-dev,
  gettext,
  libdevmapper-dev [linux-any],
- libgeom-dev (>= 8.2+ds1-1~) [kfreebsd-any] | libgeom-dev (<< 8.2) [kfreebsd-any],
  libsdl2-dev [!hurd-any],
  xorriso,
- qemu-system [i386 kfreebsd-i386 kopensolaris-i386 any-amd64] <!nocheck>,
- cpio [i386 kopensolaris-i386 amd64 x32],
+ qemu-system [i386 any-amd64] <!nocheck>,
+ cpio [i386 amd64 x32],
  parted [!hurd-any],
- libfuse3-dev [linux-any kfreebsd-any],
+ libfuse3-dev [linux-any],
  fonts-dejavu-core,
  liblzma-dev,
  liblzo2-dev,
@@ -161,7 +160,7 @@ Description: GRand Unified Bootloader, version 2 (PC/BIOS debug files)
 Package: grub-pc
 Architecture: any-i386 any-amd64
 Pre-Depends: ${misc:Pre-Depends}
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-pc-bin (= ${binary:Version}), ucf, freebsd-utils (>= 8.0-4) [kfreebsd-any], ${gfxpayload-depends}
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-pc-bin (= ${binary:Version}), ucf, ${gfxpayload-depends}
 Replaces: grub, grub-legacy, grub2 (<< ${source:Version}), grub-common (<= 1.97~beta2-1), grub-efi-amd64, grub-efi-ia32, grub-coreboot, grub-ieee1275
 Conflicts: grub (<< 0.97-54), grub-efi-amd64, grub-efi-ia32, grub-coreboot, grub-ieee1275, grub-xen
 Breaks: grub-legacy (<< 0.97-84~)
@@ -336,7 +335,7 @@ Description: GRand Unified Bootloader, version 2 (EFI-IA32 signing template)
  This is only needed for Secure Boot signing.
 
 Package: grub-efi-amd64-bin
-Architecture: i386 kopensolaris-i386 any-amd64
+Architecture: i386 any-amd64
 Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version}), grub-efi-amd64-unsigned
 Recommends: grub-efi-amd64-signed [amd64], efibootmgr [linux-any]
 Replaces: grub2 (<< ${source:Version}), grub-common (<= 1.97~beta2-1), grub-efi-amd64 (<< 1.99-1)
@@ -361,7 +360,7 @@ Description: GRand Unified Bootloader, version 2 (EFI-AMD64 modules)
  installed.
 
 Package: grub-efi-amd64-unsigned
-Architecture: i386 kopensolaris-i386 any-amd64
+Architecture: i386 any-amd64
 Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
 Replaces: grub-efi-amd64-bin (<< 2.12-3~)
 Breaks: grub-efi-amd64-bin (<< 2.12-3~)
@@ -386,7 +385,7 @@ Description: GRand Unified Bootloader, version 2 (EFI-AMD64 images)
 
 Package: grub-efi-amd64-dbg
 Section: debug
-Architecture: i386 kopensolaris-i386 any-amd64
+Architecture: i386 any-amd64
 Depends: ${misc:Depends}, grub-efi-amd64-bin (= ${binary:Version}), grub-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (EFI-AMD64 debug files)
@@ -394,7 +393,7 @@ Description: GRand Unified Bootloader, version 2 (EFI-AMD64 debug files)
  need these if you are trying to debug GRUB using its GDB stub.
 
 Package: grub-efi-amd64
-Architecture: i386 kopensolaris-i386 any-amd64
+Architecture: i386 any-amd64
 Pre-Depends: ${misc:Pre-Depends}
 Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-amd64-bin (= ${binary:Version}), ucf
 Replaces: grub, grub-legacy, grub2 (<< ${source:Version}), grub-common (<= 1.97~beta2-1), grub-pc, grub-efi-ia32, grub-coreboot, grub-ieee1275
@@ -1037,6 +1036,6 @@ Description: GRand Unified Bootloader, version 2 (starfield theme)
 Package: grub-mount-udeb
 Package-Type: udeb
 Section: debian-installer
-Architecture: linux-any kfreebsd-any
+Architecture: linux-any
 Depends: ${shlibs:Depends}, ${misc:Depends}
 Description: export GRUB filesystems using FUSE

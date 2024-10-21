@@ -184,20 +184,6 @@ sysfs_size()
   echo "$size"
 }
 
-# for kFreeBSD
-camcontrol_size()
-{
-  local num_sectors sector_size size=
-
-  if num_sectors="$(camcontrol readcap "$1" -q -s -N)"; then
-    sector_size="$(camcontrol readcap "$1" -q -b)"
-    size="$(expr "$num_sectors" \* "$sector_size" / 1000 / 1000)"
-  fi
-
-  [ "$size" ] || size='???'
-  echo "$size"
-}
-
 maybe_udevadm()
 {
   if command -v udevadm >/dev/null 2>&1; then
@@ -231,11 +217,6 @@ describe_disk()
           fi
         fi
       fi
-    ;;
-    GNU/kFreeBSD)
-      disk_basename=$(basename "$disk")
-      size="$(camcontrol_size "$disk_basename")"
-      model="$(camcontrol inquiry "$disk_basename" | sed -ne "s/^pass0: <\([^>]*\)>.*/\1/p")"
     ;;
   esac
 
