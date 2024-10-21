@@ -73,7 +73,7 @@ Description: GRand Unified Bootloader, version 2 (dummy package)
 Package: grub-common
 Architecture: any
 Built-Using: ${Built-Using}
-Depends: ${shlibs:Depends}, ${misc:Depends}, gettext-base, ${lsb-base-depends}
+Depends: ${shlibs:Depends}, ${misc:Depends}, gettext-base
 Recommends: os-prober
 Suggests: multiboot-doc, grub-emu [any-i386 any-amd64 any-powerpc], mtools [any-i386 any-amd64 any-ia64 any-arm any-arm64 riscv64 any-loong64], xorriso, desktop-base, console-setup
 Breaks: grub-efi-amd64-signed (<< 1+2.12~rc1), grub-efi-arm64-signed (<< 1+2.12~rc1), grub-efi-ia32-signed (<< 1+2.12~rc1)

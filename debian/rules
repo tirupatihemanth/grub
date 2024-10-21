@@ -115,7 +115,6 @@ confflags += \
 	--enable-gfxpayload-dynamic \
 	--enable-vt-handoff
 substvars += \
-	-Vlsb-base-depends="lsb-base (>= 3.0-6)" \
 	-Vgfxpayload-depends="grub-gfxpayload-lists [any-i386 any-amd64]"
 else
 DEFAULT_HIDDEN_TIMEOUT :=
@@ -516,10 +515,6 @@ install/grub-common:
 			rm -f debian/grub-common.$$i.new; \
 		fi; \
 	done
-ifeq (yes,$(shell dpkg-vendor --derives-from Ubuntu && echo yes))
-	install -D -m 0755 debian/grub-common.pm-sleep \
-		$(CURDIR)/debian/$(package)/etc/pm/sleep.d/10_grub-common
-endif
 
 NON_PLATFORM_PACKAGES = $(filter grub2 grub-linuxbios grub-efi grub-rescue-pc grub-firmware-qemu grub-xen-host,$(BUILD_PACKAGES))
 COMMON_PLATFORM_PACKAGES = $(filter grub-common grub2-common grub-theme-starfield grub-mount-udeb,$(BUILD_PACKAGES))
@@ -561,14 +556,6 @@ override_dh_installdocs:
 	dh_installdocs -pgrub-efi-amd64 -pgrub-efi-amd64-bin -pgrub-efi-amd64-dbg --link-doc=grub-efi-amd64-bin
 	dh_installdocs -pgrub-efi-arm64 -pgrub-efi-arm64-bin -pgrub-efi-arm64-dbg --link-doc=grub-efi-arm64-bin
 	dh_installdocs --remaining-packages --link-doc=grub-common
-
-ifeq ($(FLICKER_FREE_BOOT),yes)
-override_dh_installinit:
-	dh_installinit -- start 99 2 3 4 5 .
-else
-override_dh_installinit:
-	:
-endif
 
 override_dh_bugfiles:
 	dh_bugfiles $(patsubst %,-N%,$(filter grub-efi-%-signed-template,$(BUILD_PACKAGES))) -A
