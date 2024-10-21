@@ -65,7 +65,7 @@ BUILD_PACKAGES := $(strip $(shell dh_listpackages))
 # REAL_PACKAGES build an actual grub variant (and therefore have both configure
 # and build stages). EXTRA_PACKAGES do not build grub but may depend on a
 # REAL_PACKAGE (and therefore only have a build stage)
-REAL_PACKAGES = grub-common grub-emu grub-pc grub-coreboot grub-efi-ia32 grub-efi-amd64 grub-efi-ia64 grub-efi-arm grub-efi-arm64 grub-efi-riscv64 grub-efi-loong64 grub-ieee1275 grub-firmware-qemu grub-uboot grub-xen grub-yeeloong
+REAL_PACKAGES = grub2-common grub-emu grub-pc grub-coreboot grub-efi-ia32 grub-efi-amd64 grub-efi-ia64 grub-efi-arm grub-efi-arm64 grub-efi-riscv64 grub-efi-loong64 grub-ieee1275 grub-firmware-qemu grub-uboot grub-xen grub-yeeloong
 EXTRA_PACKAGES = grub-rescue-pc grub-xen-host
 
 ifneq (,$(filter i386 amd64,$(DEB_HOST_ARCH_CPU)))
@@ -180,7 +180,7 @@ install/%: package_unsigned = $(package)-unsigned
 install/%: package_dbg = $(package)-dbg
 install/grub-emu: package_bin = grub-emu
 install/grub-emu: package_dbg = grub-emu-dbg
-install/%: export DH_OPTIONS = -p$(package) -Bobj/$(patsubst grub-common,grub-$(COMMON_PLATFORM),$(package))
+install/%: export DH_OPTIONS = -p$(package) -Bobj/$(patsubst grub2-common,grub-$(COMMON_PLATFORM),$(package))
 
 override_dh_autoreconf:
 	mkdir -p debian/stamps
@@ -194,10 +194,10 @@ override_dh_autoreconf:
 		dh_autoreconf -- ./autogen.sh
 	cp /usr/share/lzo/minilzo/*.c /usr/share/lzo/minilzo/*.h grub-core/lib/minilzo/
 
-debian/stamps/configure-grub-common: debian/stamps/configure-grub-$(COMMON_PLATFORM)
+debian/stamps/configure-grub2-common: debian/stamps/configure-grub-$(COMMON_PLATFORM)
 	touch $@
 
-debian/stamps/build-grub-common: debian/stamps/build-grub-$(COMMON_PLATFORM)
+debian/stamps/build-grub2-common: debian/stamps/build-grub-$(COMMON_PLATFORM)
 	touch $@
 
 debian/stamps/configure-grub-none debian/stamps/configure-grub-pc debian/stamps/configure-grub-ieee1275 debian/stamps/configure-grub-coreboot debian/stamps/configure-grub-emu debian/stamps/configure-grub-uboot debian/stamps/configure-grub-yeeloong:
@@ -498,26 +498,26 @@ install/grub-pc install/grub-efi-ia32 install/grub-efi-amd64 install/grub-efi-ia
 	mkdir -p debian/tmp-$(package)/usr/share/locale
 
 common_subst = \
-	if [ -e debian/grub-common.$(1) ]; then \
+	if [ -e debian/grub2-common.$(1) ]; then \
 		sed 's/@COMMON_PLATFORM@/$(COMMON_PLATFORM)/g' \
-			debian/grub-common.$(1) >> debian/grub-common.$(2).new; \
+			debian/grub2-common.$(1) >> debian/grub2-common.$(2).new; \
 	fi
 
-install/grub-common:
+install/grub2-common:
 	set -e ; for i in $(AUTOGEN_DEB_FILES) ; do \
-		> debian/grub-common.$$i.new; \
+		> debian/grub2-common.$$i.new; \
 		$(call common_subst,$$i.in,$$i); \
 		$(call common_subst,$$i.$(DEB_HOST_ARCH_CPU).in,$$i); \
 		$(call common_subst,$$i.$(DEB_HOST_ARCH_OS).in,$$i); \
-		if [ -s debian/grub-common.$$i.new ] ; then \
-			mv debian/grub-common.$$i.new debian/grub-common.$$i; \
+		if [ -s debian/grub2-common.$$i.new ] ; then \
+			mv debian/grub2-common.$$i.new debian/grub2-common.$$i; \
 		else \
-			rm -f debian/grub-common.$$i.new; \
+			rm -f debian/grub2-common.$$i.new; \
 		fi; \
 	done
 
 NON_PLATFORM_PACKAGES = $(filter grub2 grub-linuxbios grub-efi grub-rescue-pc grub-firmware-qemu grub-xen-host,$(BUILD_PACKAGES))
-COMMON_PLATFORM_PACKAGES = $(filter grub-common grub2-common grub-theme-starfield grub-mount-udeb,$(BUILD_PACKAGES))
+COMMON_PLATFORM_PACKAGES = $(filter grub2-common grub-theme-starfield grub-mount-udeb,$(BUILD_PACKAGES))
 PLATFORM_PACKAGES = $(filter grub-pc grub-efi-ia32 grub-efi-amd64 grub-efi-ia64 grub-efi-arm grub-efi-arm64 grub-efi-riscv64 grub-efi-loong64 grub-ieee1275 grub-coreboot grub-uboot grub-xen grub-yeeloong,$(BUILD_PACKAGES))
 
 override_dh_install:
@@ -551,11 +551,11 @@ endif
 endif
 
 override_dh_installdocs:
-	dh_installdocs $(patsubst %,-p%,$(filter grub-common grub-rescue-pc grub-firmware-qemu grub-xen-host,$(BUILD_PACKAGES))) -A AUTHORS NEWS README THANKS TODO
+	dh_installdocs $(patsubst %,-p%,$(filter grub2-common grub-rescue-pc grub-firmware-qemu grub-xen-host,$(BUILD_PACKAGES))) -A AUTHORS NEWS README THANKS TODO
 	dh_installdocs $(patsubst %,-p%,$(filter grub-efi-%-signed-template,$(BUILD_PACKAGES)))
 	dh_installdocs -pgrub-efi-amd64 -pgrub-efi-amd64-bin -pgrub-efi-amd64-dbg --link-doc=grub-efi-amd64-bin
 	dh_installdocs -pgrub-efi-arm64 -pgrub-efi-arm64-bin -pgrub-efi-arm64-dbg --link-doc=grub-efi-arm64-bin
-	dh_installdocs --remaining-packages --link-doc=grub-common
+	dh_installdocs --remaining-packages --link-doc=grub2-common
 
 override_dh_bugfiles:
 	dh_bugfiles $(patsubst %,-N%,$(filter grub-efi-%-signed-template,$(BUILD_PACKAGES))) -A
@@ -591,7 +591,7 @@ override_dh_clean:
 	for i in $(AUTOGEN_DEB_FILES) ; do \
 		rm -f debian/grub-{pc,efi-*,ieee1275,coreboot,uboot,xen,yeeloong,emu}{,-bin,-dbg}.$$i ; \
 	done
-	rm -f debian/grub-common.bash-completion debian/grub-common.maintscript
+	rm -f debian/grub2-common.bash-completion debian/grub2-common.maintscript
 	rm -rf debian/tmp-*/
 
 	# make sure PO files are always up-to-date

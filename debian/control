@@ -70,30 +70,13 @@ Description: GRand Unified Bootloader, version 2 (dummy package)
  This is a dummy package that depends on the grub-efi-$ARCH package most likely
  to be appropriate for each architecture.
 
-Package: grub-common
+Package: grub2-common
 Architecture: any
-Built-Using: ${Built-Using}
 Depends: ${shlibs:Depends}, ${misc:Depends}, gettext-base
 Recommends: os-prober
 Suggests: multiboot-doc, grub-emu [any-i386 any-amd64 any-powerpc], mtools [any-i386 any-amd64 any-ia64 any-arm any-arm64 riscv64 any-loong64], xorriso, desktop-base, console-setup
-Breaks: grub-efi-amd64-signed (<< 1+2.12~rc1), grub-efi-arm64-signed (<< 1+2.12~rc1), grub-efi-ia32-signed (<< 1+2.12~rc1)
-Multi-Arch: foreign
-Description: GRand Unified Bootloader (common files)
- This package contains common files shared by the distinct flavours of GRUB.
- It is shared between GRUB Legacy and GRUB 2, although a number of files
- specific to GRUB 2 are here as long as they do not break GRUB Legacy.
- .
- grub-mkrescue needs the suggested packages mtools (for UEFI targets) and
- xorriso.
-
-Package: grub2-common
-# Not Architecture: any because this package contains some things which are
-# only built when there is a real platform (e.g. grub-install), and the rest
-# of the package is not very useful in a utilities-only build.
-Architecture: any-i386 any-amd64 any-powerpc any-ppc64 any-ppc64el any-sparc any-sparc64 any-mipsel any-ia64 any-arm any-arm64 any-riscv64 any-loong64
-Depends: grub-common (= ${binary:Version}), ${shlibs:Depends}, ${misc:Depends}
-Replaces: grub, grub-legacy
-Breaks: grub-legacy (<< 0.97-83~)
+Replaces: grub, grub-legacy, grub-common (<< ${binary:Version})
+Breaks: grub-legacy (<< 0.97-83~), grub-common (<< ${binary:Version}), grub-efi-amd64-signed (<< 1+2.12~rc1), grub-efi-arm64-signed (<< 1+2.12~rc1), grub-efi-ia32-signed (<< 1+2.12~rc1)
 Multi-Arch: foreign
 Description: GRand Unified Bootloader (common files for version 2)
  This package contains common files shared by the distinct flavours of GRUB.
@@ -103,7 +86,7 @@ Description: GRand Unified Bootloader (common files for version 2)
 Package: grub-emu
 Architecture: any-i386 any-amd64 any-powerpc
 Pre-Depends: ${misc:Pre-Depends}
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (emulated version)
  This package contains grub-emu, an emulated version of GRUB.  It is only
@@ -112,7 +95,7 @@ Description: GRand Unified Bootloader, version 2 (emulated version)
 Package: grub-emu-dbg
 Section: debug
 Architecture: any-i386 any-amd64 any-powerpc
-Depends: ${misc:Depends}, grub-emu (= ${binary:Version}), grub-common (= ${binary:Version})
+Depends: ${misc:Depends}, grub-emu (= ${binary:Version}), grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (emulated debug files)
  This package contains debugging files for grub-emu.  You only need these if
@@ -120,7 +103,7 @@ Description: GRand Unified Bootloader, version 2 (emulated debug files)
 
 Package: grub-pc-bin
 Architecture: any-i386 any-amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Replaces: grub2 (<< ${source:Version})
 Suggests: desktop-base
 Multi-Arch: foreign
@@ -147,7 +130,7 @@ Description: GRand Unified Bootloader, version 2 (PC/BIOS modules)
 Package: grub-pc-dbg
 Section: debug
 Architecture: any-i386 any-amd64
-Depends: ${misc:Depends}, grub-pc-bin (= ${binary:Version}), grub-common (= ${binary:Version})
+Depends: ${misc:Depends}, grub-pc-bin (= ${binary:Version}), grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (PC/BIOS debug files)
  This package contains debugging files for grub-pc-bin.  You only need these
@@ -193,7 +176,7 @@ Description: GRUB bootable rescue images, version 2 (PC/BIOS version)
 
 Package: grub-coreboot-bin
 Architecture: any-i386 any-amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Replaces: grub2 (<< ${source:Version}), grub-linuxbios
 Conflicts: grub-linuxbios (<< ${source:Version})
 Multi-Arch: foreign
@@ -216,7 +199,7 @@ Description: GRand Unified Bootloader, version 2 (Coreboot modules)
 Package: grub-coreboot-dbg
 Section: debug
 Architecture: any-i386 any-amd64
-Depends: ${misc:Depends}, grub-coreboot-bin (= ${binary:Version}), grub-common (= ${binary:Version})
+Depends: ${misc:Depends}, grub-coreboot-bin (= ${binary:Version}), grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (Coreboot debug files)
  This package contains debugging files for grub-coreboot-bin.  You only need
@@ -245,7 +228,7 @@ Description: GRand Unified Bootloader, version 2 (Coreboot version)
 
 Package: grub-efi-ia32-bin
 Architecture: any-i386 any-amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version}), grub-efi-ia32-unsigned
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-ia32-unsigned
 Breaks: grub-efi-ia32-signed (<< 1+2.12~rc1)
 Recommends: grub-efi-ia32-signed [i386], efibootmgr [linux-any]
 Replaces: grub2 (<< ${source:Version}), grub-efi
@@ -270,7 +253,7 @@ Description: GRand Unified Bootloader, version 2 (EFI-IA32 modules)
 
 Package: grub-efi-ia32-unsigned
 Architecture: any-i386 any-amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Replaces: grub-efi-ia32-bin (<< 2.12-3~)
 Breaks: grub-efi-ia32-bin (<< 2.12-3~)
 Multi-Arch: foreign
@@ -295,7 +278,7 @@ Description: GRand Unified Bootloader, version 2 (EFI-IA32 images)
 Package: grub-efi-ia32-dbg
 Section: debug
 Architecture: any-i386 any-amd64
-Depends: ${misc:Depends}, grub-efi-ia32-bin (= ${binary:Version}), grub-common (= ${binary:Version})
+Depends: ${misc:Depends}, grub-efi-ia32-bin (= ${binary:Version}), grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (EFI-IA32 debug files)
  This package contains debugging files for grub-efi-ia32-bin.  You only need
@@ -332,7 +315,7 @@ Description: GRand Unified Bootloader, version 2 (EFI-IA32 signing template)
 
 Package: grub-efi-amd64-bin
 Architecture: i386 any-amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version}), grub-efi-amd64-unsigned
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-amd64-unsigned
 Recommends: grub-efi-amd64-signed [amd64], efibootmgr [linux-any]
 Replaces: grub2 (<< ${source:Version})
 Breaks: grub-efi-amd64-signed (<< 1+2.12~rc1)
@@ -357,7 +340,7 @@ Description: GRand Unified Bootloader, version 2 (EFI-AMD64 modules)
 
 Package: grub-efi-amd64-unsigned
 Architecture: i386 any-amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Replaces: grub-efi-amd64-bin (<< 2.12-3~)
 Breaks: grub-efi-amd64-bin (<< 2.12-3~)
 Multi-Arch: foreign
@@ -382,7 +365,7 @@ Description: GRand Unified Bootloader, version 2 (EFI-AMD64 images)
 Package: grub-efi-amd64-dbg
 Section: debug
 Architecture: i386 any-amd64
-Depends: ${misc:Depends}, grub-efi-amd64-bin (= ${binary:Version}), grub-common (= ${binary:Version})
+Depends: ${misc:Depends}, grub-efi-amd64-bin (= ${binary:Version}), grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (EFI-AMD64 debug files)
  This package contains debugging files for grub-efi-amd64-bin.  You only
@@ -419,7 +402,7 @@ Description: GRand Unified Bootloader, version 2 (EFI-AMD64 signing template)
 
 Package: grub-efi-ia64-bin
 Architecture: any-ia64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version}), grub-efi-ia64-unsigned
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-ia64-unsigned
 Multi-Arch: foreign
 XB-Efi-Vendor: ${efi:Vendor}
 Recommends: grub-efi-ia64-unsigned
@@ -440,7 +423,7 @@ Description: GRand Unified Bootloader, version 2 (IA64 modules)
 
 Package: grub-efi-ia64-unsigned
 Architecture: any-ia64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 XB-Efi-Vendor: ${efi:Vendor}
 Description: GRand Unified Bootloader, version 2 (IA64 images)
@@ -461,7 +444,7 @@ Description: GRand Unified Bootloader, version 2 (IA64 images)
 Package: grub-efi-ia64-dbg
 Section: debug
 Architecture: any-ia64
-Depends: ${misc:Depends}, grub-efi-ia64-bin (= ${binary:Version}), grub-common (= ${binary:Version})
+Depends: ${misc:Depends}, grub-efi-ia64-bin (= ${binary:Version}), grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (IA64 debug files)
  This package contains debugging files for grub-efi-ia64-bin.  You only need
@@ -489,7 +472,7 @@ Description: GRand Unified Bootloader, version 2 (IA64 version)
 
 Package: grub-efi-arm-bin
 Architecture: any-arm
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version}), grub-efi-arm-unsigned
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-arm-unsigned
 Recommends: efibootmgr [linux-any], grub-efi-arm-unsigned
 Multi-Arch: foreign
 XB-Efi-Vendor: ${efi:Vendor}
@@ -511,7 +494,7 @@ Description: GRand Unified Bootloader, version 2 (ARM UEFI modules)
 
 Package: grub-efi-arm-unsigned
 Architecture: any-arm
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Recommends: efibootmgr [linux-any]
 Multi-Arch: foreign
 XB-Efi-Vendor: ${efi:Vendor}
@@ -534,7 +517,7 @@ Description: GRand Unified Bootloader, version 2 (ARM UEFI images)
 Package: grub-efi-arm-dbg
 Section: debug
 Architecture: any-arm
-Depends: ${misc:Depends}, grub-efi-arm-bin (= ${binary:Version}), grub-common (= ${binary:Version})
+Depends: ${misc:Depends}, grub-efi-arm-bin (= ${binary:Version}), grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (ARM UEFI debug files)
  This package contains debugging files for grub-efi-arm-bin.  You only need
@@ -562,7 +545,7 @@ Description: GRand Unified Bootloader, version 2 (ARM UEFI version)
 
 Package: grub-efi-arm64-bin
 Architecture: any-arm64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version}), grub-efi-arm64-unsigned
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-arm64-unsigned
 Breaks: grub-efi-arm64-signed (<< 1+2.12~rc1)
 Recommends: grub-efi-arm64-signed [arm64], efibootmgr [linux-any]
 Multi-Arch: foreign
@@ -585,7 +568,7 @@ Description: GRand Unified Bootloader, version 2 (ARM64 UEFI modules)
 
 Package: grub-efi-arm64-unsigned
 Architecture: any-arm64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Breaks: grub-efi-arm64-bin (<< 2.12-3~)
 Replaces: grub-efi-arm64-bin (<< 2.12-3~)
 Multi-Arch: foreign
@@ -609,7 +592,7 @@ Description: GRand Unified Bootloader, version 2 (ARM64 UEFI images)
 Package: grub-efi-arm64-dbg
 Section: debug
 Architecture: any-arm64
-Depends: ${misc:Depends}, grub-efi-arm64-bin (= ${binary:Version}), grub-common (= ${binary:Version})
+Depends: ${misc:Depends}, grub-efi-arm64-bin (= ${binary:Version}), grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (ARM64 UEFI debug files)
  This package contains debugging files for grub-efi-arm64-bin.  You only
@@ -643,7 +626,7 @@ Description: GRand Unified Bootloader, version 2 (ARM64 UEFI signing template)
 
 Package: grub-efi-riscv64-bin
 Architecture: any-riscv64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version}), grub-efi-riscv64-unsigned
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-riscv64-unsigned
 Recommends: efibootmgr [linux-any], grub-efi-riscv64-unsigned
 Multi-Arch: foreign
 XB-Efi-Vendor: ${efi:Vendor}
@@ -665,7 +648,7 @@ Description: GRand Unified Bootloader, version 2 (riscv64 UEFI modules)
 
 Package: grub-efi-riscv64-unsigned
 Architecture: any-riscv64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 XB-Efi-Vendor: ${efi:Vendor}
 Description: GRand Unified Bootloader, version 2 (riscv64 UEFI images)
@@ -714,7 +697,7 @@ Description: GRand Unified Bootloader, version 2 (riscv64 UEFI version)
 
 Package: grub-efi-loong64-bin
 Architecture: any-loong64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Recommends: efibootmgr [linux-any], grub-efi-loong64-unsigned
 Multi-Arch: foreign
 XB-Efi-Vendor: ${efi:Vendor}
@@ -736,7 +719,7 @@ Description: GRand Unified Bootloader, version 2 (loong64 UEFI modules)
 
 Package: grub-efi-loong64-unsigned
 Architecture: any-loong64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Recommends: efibootmgr [linux-any]
 Multi-Arch: foreign
 XB-Efi-Vendor: ${efi:Vendor}
@@ -786,7 +769,7 @@ Description: GRand Unified Bootloader, version 2 (loong64 UEFI version)
 
 Package: grub-ieee1275-bin
 Architecture: any-i386 any-amd64 any-powerpc any-ppc64 any-ppc64el any-sparc any-sparc64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Replaces: grub2 (<< ${source:Version})
 Suggests: genisoimage [any-powerpc any-ppc64 any-ppc64el]
 Multi-Arch: foreign
@@ -809,7 +792,7 @@ Description: GRand Unified Bootloader, version 2 (Open Firmware modules)
 Package: grub-ieee1275-dbg
 Section: debug
 Architecture: any-i386 any-amd64 any-powerpc any-ppc64 any-ppc64el any-sparc any-sparc64
-Depends: ${misc:Depends}, grub-ieee1275-bin (= ${binary:Version}), grub-common (= ${binary:Version})
+Depends: ${misc:Depends}, grub-ieee1275-bin (= ${binary:Version}), grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (Open Firmware debug files)
  This package contains debugging files for grub-ieee1275-bin.  You only
@@ -857,7 +840,7 @@ Description: GRUB firmware image for QEMU
 
 Package: grub-uboot-bin
 Architecture: any-arm
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (ARM U-Boot modules)
  GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
@@ -878,7 +861,7 @@ Description: GRand Unified Bootloader, version 2 (ARM U-Boot modules)
 Package: grub-uboot-dbg
 Section: debug
 Architecture: any-arm
-Depends: ${misc:Depends}, grub-uboot-bin (= ${binary:Version}), grub-common (= ${binary:Version})
+Depends: ${misc:Depends}, grub-uboot-bin (= ${binary:Version}), grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (ARM U-Boot debug files)
  This package contains debugging files for grub-uboot-bin.  You only need
@@ -906,7 +889,7 @@ Description: GRand Unified Bootloader, version 2 (ARM U-Boot version)
 
 Package: grub-xen-bin
 Architecture: i386 amd64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (Xen modules)
  GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
@@ -927,7 +910,7 @@ Description: GRand Unified Bootloader, version 2 (Xen modules)
 Package: grub-xen-dbg
 Section: debug
 Architecture: i386 amd64
-Depends: ${misc:Depends}, grub-xen-bin (= ${binary:Version}), grub-common (= ${binary:Version})
+Depends: ${misc:Depends}, grub-xen-bin (= ${binary:Version}), grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (Xen debug files)
  This package contains debugging files for grub-xen-bin.  You only need
@@ -972,7 +955,7 @@ Description: GRand Unified Bootloader, version 2 (Xen host version)
 
 Package: grub-yeeloong-bin
 Architecture: any-mipsel
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (Yeeloong modules)
  GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
@@ -993,7 +976,7 @@ Description: GRand Unified Bootloader, version 2 (Yeeloong modules)
 Package: grub-yeeloong-dbg
 Section: debug
 Architecture: any-mipsel
-Depends: ${misc:Depends}, grub-yeeloong-bin (= ${binary:Version}), grub-common (= ${binary:Version})
+Depends: ${misc:Depends}, grub-yeeloong-bin (= ${binary:Version}), grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (Yeeloong debug files)
  This package contains debugging files for grub-yeeloong-bin.  You only
@@ -1022,7 +1005,7 @@ Package: grub-theme-starfield
 # Could be Architecture: any, but in practice this package is useless in a
 # utilities-only build.
 Architecture: any-i386 any-amd64 any-powerpc any-ppc64 any-ppc64el any-sparc any-sparc64 any-mipsel any-ia64 any-arm any-arm64 any-riscv64 any-loong64
-Depends: ${misc:Depends}, grub-common (= ${binary:Version})
+Depends: ${misc:Depends}, grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (starfield theme)
  This is the default theme for GRUB's graphical menu.

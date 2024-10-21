@@ -6,8 +6,6 @@
 *.preinst
 *.templates
 files
-grub-common
-grub-common.maintscript
 grub-coreboot
 grub-coreboot*.dirs
 grub-coreboot*.install
