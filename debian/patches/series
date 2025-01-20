@@ -127,3 +127,8 @@ ntfs-cve-fixes/fs-ntfs-Fix-an-OOB-read-when-parsing-directory-entries-fr.patch
 ntfs-cve-fixes/fs-ntfs-Fix-an-OOB-read-when-parsing-bitmaps-for-index-at.patch
 ntfs-cve-fixes/fs-ntfs-Fix-an-OOB-read-when-parsing-a-volume-label.patch
 ntfs-cve-fixes/fs-ntfs-Make-code-more-readable.patch
+2.12-xfs/fs-xfs-Fix-memory-leaks-in-XFS-module.patch
+2.12-xfs/fs-xfs-Fix-issues-found-while-fuzzing-the-XFS-filesystem.patch
+2.12-xfs/fs-xfs-Incorrect-short-form-directory-data-boundary-check.patch
+2.12-xfs/fs-xfs-Fix-XFS-directory-extent-parsing.patch
+2.12-xfs/fs-xfs-Add-large-extent-counters-incompat-feature-support.patch
