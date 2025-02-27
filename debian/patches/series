@@ -208,3 +208,4 @@ cve-2025-jan/fs-xfs-Fix-grub_xfs_iterate_dir-return-value-in-case-of-f.patch
 cve-2025-jan/fs-xfs-Propagate-incorrect-inode-error-from-grub_xfs_read.patch
 cve-2025-jan/fs-xfs-Handle-root-inode-read-failure-in-grub_xfs_mount.patch
 cve-2025-jan/fs-ntfs-Add-definition-of-bool-type.patch
+fs-fat-Don-t-error-when-mtime-is-0.patch
