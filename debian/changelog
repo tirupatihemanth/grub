@@ -1,3 +1,10 @@
+grub2 (2.12-6) UNRELEASED; urgency=medium
+
+  * Remove conflict between grub-pc and grub-efi-{amd64,ia32}.
+    (Closes: #543376)
+
+ -- Aaron Rainbolt <arraybolt3@ubuntu.com>  Sun, 02 Mar 2025 18:32:23 -0600
+
 grub2 (2.12-5) unstable; urgency=medium
 
   * Build-Depend on pkgconf instead of pkg-config.
