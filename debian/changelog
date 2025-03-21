@@ -1,3 +1,10 @@
+grub2 (2.12-8) UNRELEASED; urgency=medium
+
+  * Remove conflict between grub-pc and grub-efi-{amd64,ia32}.
+    (Closes: #543376)
+
+ -- Aaron Rainbolt <arraybolt3@ubuntu.com>  Thu, 13 Mar 2025 17:04:20 -0500
+
 grub2 (2.12-7) unstable; urgency=medium
 
   [ Mate Kukri ]
