@@ -1,9 +1,17 @@
-grub2 (2.12-7) UNRELEASED; urgency=medium
+grub2 (2.12-8) UNRELEASED; urgency=medium
 
   * Remove conflict between grub-pc and grub-efi-{amd64,ia32}.
     (Closes: #543376)
 
  -- Aaron Rainbolt <arraybolt3@ubuntu.com>  Thu, 13 Mar 2025 17:04:20 -0500
+
+grub2 (2.12-7) unstable; urgency=medium
+
+  [ Mate Kukri ]
+  * Drop NTFS patches that seem to be causing regressions
+    (Closes: #1100486, #1100470)
+
+ -- Felix Zielcke <fzielcke@z-51.de>  Sat, 15 Mar 2025 14:55:29 +0100
 
 grub2 (2.12-6) unstable; urgency=medium
 
