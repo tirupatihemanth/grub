@@ -86,7 +86,14 @@ else
 fi
 EOF
 
-mkdir -p "$workdir/memdisk/fonts"
+mkdir "$workdir/memdisk"
+cat >"$workdir/memdisk/grub.cfg" <<EOF
+if [ -e \$cmdpath/grub.cfg ]; then
+	source \$cmdpath/grub.cfg
+elif [ -e \$prefix/grub.cfg ]; then
+	source \$prefix/grub.cfg
+fi
+EOF
 
 for name in "memdisk" "memdisk-cd" "memdisk-netboot"; do
         mkdir -p "$workdir/$name/fonts"
@@ -231,6 +238,7 @@ echo "Including modules $GRUB_MODULES in $outdir/grub$efi_name.efi"
 "$grub_mkimage" \
     -O "$platform" \
     -o "$outdir/grub$efi_name.efi" \
+    -c "$workdir/grub-bootstrap.cfg" \
     -d "$grub_core" \
     -m "$workdir/memdisk.squashfs" \
     -p "/EFI/$efi_vendor" \
