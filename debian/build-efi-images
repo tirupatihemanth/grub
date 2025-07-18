@@ -99,6 +99,7 @@ mksquashfs "$workdir/memdisk" "$workdir/memdisk.squashfs" -comp xz
 
 CD_MODULES="
 	all_video
+	bli
 	boot
 	btrfs
 	cat
