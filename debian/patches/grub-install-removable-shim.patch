@@ -21,7 +21,7 @@ Patch-Name: grub-install-removable-shim.patch
  1 file changed, 67 insertions(+), 17 deletions(-)
 
 diff --git a/util/grub-install.c b/util/grub-install.c
-index fbb3a1c..84a50e0 100644
+index c33c761..54278df 100644
 --- a/util/grub-install.c
 +++ b/util/grub-install.c
 @@ -907,17 +907,13 @@ check_component_exists(const char *dir,

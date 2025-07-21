@@ -18,7 +18,7 @@ Patch-Name: install-signed.patch
  1 file changed, 155 insertions(+), 65 deletions(-)
 
 diff --git a/util/grub-install.c b/util/grub-install.c
-index c36a286..db378d7 100644
+index 68c5839..ec44275 100644
 --- a/util/grub-install.c
 +++ b/util/grub-install.c
 @@ -80,6 +80,7 @@ static char *label_color;

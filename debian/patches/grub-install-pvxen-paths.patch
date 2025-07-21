@@ -24,7 +24,7 @@ Patch-Name: grub-install-pvxen-paths.patch
  1 file changed, 22 insertions(+), 2 deletions(-)
 
 diff --git a/util/grub-install.c b/util/grub-install.c
-index 4c155ec..44ae196 100644
+index a03907e..cc0e71a 100644
 --- a/util/grub-install.c
 +++ b/util/grub-install.c
 @@ -2042,6 +2042,28 @@ main (int argc, char *argv[])

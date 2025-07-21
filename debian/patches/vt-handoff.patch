@@ -17,10 +17,10 @@ Patch-Name: vt-handoff.patch
  2 files changed, 38 insertions(+), 1 deletion(-)
 
 diff --git a/configure.ac b/configure.ac
-index 6812742..7f43651 100644
+index 52de262..ae73d67 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -2101,6 +2101,17 @@ else
+@@ -2161,6 +2161,17 @@ else
  fi
  AC_SUBST([GFXPAYLOAD_DYNAMIC])
  

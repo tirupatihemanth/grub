@@ -21,10 +21,10 @@ Patch-Name: gfxpayload-dynamic.patch
  create mode 100644 grub-core/commands/i386/pc/hwmatch.c
 
 diff --git a/configure.ac b/configure.ac
-index 6084381..6812742 100644
+index c3597eb..52de262 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -2090,6 +2090,17 @@ else
+@@ -2150,6 +2150,17 @@ else
  fi
  AC_SUBST([QUICK_BOOT])
  
@@ -43,10 +43,10 @@ index 6084381..6812742 100644
  
  AC_SUBST([FONT_SOURCE])
 diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 1571421..15be5db 100644
+index b3f7119..c83bece 100644
 --- a/grub-core/Makefile.core.def
 +++ b/grub-core/Makefile.core.def
-@@ -993,6 +993,14 @@ module = {
+@@ -997,6 +997,14 @@ module = {
    common = lib/hexdump.c;
  };
  

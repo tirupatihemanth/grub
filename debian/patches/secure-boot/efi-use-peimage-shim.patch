@@ -37,10 +37,10 @@ Signed-off-by: Julian Andres Klode <julian.klode@canonical.com>
  create mode 100644 include/grub/efi/peimage.h
 
 diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 333d3fe..7e7e360 100644
+index b8bd4b3..8dfb883 100644
 --- a/grub-core/Makefile.core.def
 +++ b/grub-core/Makefile.core.def
-@@ -1875,6 +1875,19 @@ module = {
+@@ -1890,6 +1890,19 @@ module = {
    common = lib/cmdline.c;
  };
  
