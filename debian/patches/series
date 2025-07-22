@@ -57,7 +57,7 @@ debug_verifiers.patch
 mkimage-fix-section-sizes.patch
 grub_os-prober.patch
 secure-boot/disable-efi-fallback-to-legacy.patch
-secure-boot/efi-use-peimage-shim.patch
+secure-boot/efi-peimage.patch
 zstd-require-8-byte-buffer.patch
 recovery-dis_ucode_ldr.patch
 hwmatch-only-on-grub-pc-platform.patch
