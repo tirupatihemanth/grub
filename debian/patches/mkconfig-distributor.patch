@@ -17,7 +17,7 @@ Patch-Name: mkconfig-distributor.patch
  1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index 858052c..b9f22c0 100644
+index ec362d7..19a2251 100644
 --- a/util/grub.d/10_linux.in
 +++ b/util/grub.d/10_linux.in
 @@ -32,7 +32,14 @@ CLASS="--class gnu-linux --class gnu --class os"
@@ -26,7 +26,7 @@ index 858052c..b9f22c0 100644
  else
 -  OS="${GRUB_DISTRIBUTOR} GNU/Linux"
 +  case ${GRUB_DISTRIBUTOR} in
-+    Ubuntu|Kubuntu|*GNU/Linux)
++    Ubuntu|*GNU/Linux)
 +      OS="${GRUB_DISTRIBUTOR}"
 +      ;;
 +    *)

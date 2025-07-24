@@ -257,7 +257,7 @@ index f86b69b..17fa111 100644
  EOF
  }
 diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index e04a823..1ee9fd7 100644
+index 7ef8672..2cb08de 100644
 --- a/util/grub.d/10_linux.in
 +++ b/util/grub.d/10_linux.in
 @@ -22,6 +22,7 @@ exec_prefix="@exec_prefix@"
@@ -268,7 +268,7 @@ index e04a823..1ee9fd7 100644
  
  . "$pkgdatadir/grub-mkconfig_lib"
  
-@@ -130,6 +131,9 @@ linux_entry ()
+@@ -125,6 +126,9 @@ linux_entry ()
    else
        echo "menuentry '$(echo "$os" | grub_quote)' ${CLASS} \$menuentry_id_option 'gnulinux-simple-$boot_device_id' {" | sed "s/^/$submenu_indentation/"
    fi      
@@ -279,7 +279,7 @@ index e04a823..1ee9fd7 100644
        save_default_entry | grub_add_tab
    fi
 diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
-index b907a08..3985853 100644
+index 84addef..b4885f8 100644
 --- a/util/grub.d/30_os-prober.in
 +++ b/util/grub.d/30_os-prober.in
 @@ -20,12 +20,26 @@ set -e
@@ -325,15 +325,15 @@ index b907a08..3985853 100644
  	EFIPATH=${DEVICE#*@}
  	DEVICE=${DEVICE%@*}
  	onstr="$(gettext_printf "(on %s)" "${DEVICE}")"
-@@ -244,6 +260,7 @@ EOF
- 	  [ "${prepare_boot_cache}" ] || continue
+@@ -239,6 +255,7 @@ EOF
+ 	  LINITRD="${LINITRD#/boot}"
  	fi
  
 +	found_other_os=1
  	onstr="$(gettext_printf "(on %s)" "${DEVICE}")"
  	recovery_params="$(echo "${LPARAMS}" | grep 'single\|recovery')" || true
  	counter=1
-@@ -320,6 +337,7 @@ EOF
+@@ -319,6 +336,7 @@ EOF
        fi
      ;;
      hurd)
@@ -341,7 +341,7 @@ index b907a08..3985853 100644
        onstr="$(gettext_printf "(on %s)" "${DEVICE}")"
        cat << EOF
  menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' --class hurd --class gnu --class os \$menuentry_id_option 'osprober-gnuhurd-/boot/gnumach.gz-false-$(grub_get_device_id "${DEVICE}")' {
-@@ -362,3 +380,5 @@ EOF
+@@ -361,3 +379,5 @@ EOF
      ;;
    esac
  done

@@ -1,6 +1,6 @@
 From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
 Date: Thu, 24 Mar 2022 13:21:26 +0100
-Subject: [PATCH] fdt: add debug output to devicetree command
+Subject: fdt: add debug output to devicetree command
 
 For debugging we need feedback that the devicetree command has be executed.
 

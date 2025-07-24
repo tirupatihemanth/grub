@@ -11,10 +11,10 @@ Signed-off-by: Robbie Harwood <rharwood@redhat.com>
  3 files changed, 81 insertions(+), 76 deletions(-)
 
 diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
-index fbac2d0..af8e8b8 100644
+index a5586f8..c977182 100644
 --- a/grub-core/kern/ieee1275/init.c
 +++ b/grub-core/kern/ieee1275/init.c
-@@ -190,23 +190,25 @@ grub_machine_get_bootlocation (char **device, char **path)
+@@ -180,23 +180,25 @@ grub_machine_get_bootlocation (char **device, char **path)
        grub_free (canon);
      }
    else
@@ -52,7 +52,7 @@ index fbac2d0..af8e8b8 100644
 +  grub_free (type);
    grub_free (bootpath);
  }
- #endif
+ 
 diff --git a/grub-core/net/net.c b/grub-core/net/net.c
 index bfeda28..d6c9441 100644
 --- a/grub-core/net/net.c

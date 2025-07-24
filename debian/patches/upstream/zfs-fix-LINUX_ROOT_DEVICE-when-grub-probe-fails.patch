@@ -17,10 +17,10 @@ Signed-off-by: Doug Goldstein <cardoe@cardoe.com>
  2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index 041521c..611cc3e 100644
+index c47a8bb..268121d 100644
 --- a/util/grub.d/10_linux.in
 +++ b/util/grub.d/10_linux.in
-@@ -94,7 +94,7 @@ case x"$GRUB_FS" in
+@@ -89,7 +89,7 @@ case x"$GRUB_FS" in
  	    GRUB_CMDLINE_LINUX="rootflags=subvol=${rootsubvol} ${GRUB_CMDLINE_LINUX}"
  	fi;;
      xzfs)
@@ -30,10 +30,10 @@ index 041521c..611cc3e 100644
  	LINUX_ROOT_DEVICE="ZFS=${rpool}${bootfs%/}"
  	;;
 diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
-index a0c2d71..7d67587 100644
+index e73e96f..15597ad 100644
 --- a/util/grub.d/20_linux_xen.in
 +++ b/util/grub.d/20_linux_xen.in
-@@ -86,7 +86,7 @@ case x"$GRUB_FS" in
+@@ -81,7 +81,7 @@ case x"$GRUB_FS" in
  	    GRUB_CMDLINE_LINUX="rootflags=subvol=${rootsubvol} ${GRUB_CMDLINE_LINUX}"
  	fi;;
      xzfs)

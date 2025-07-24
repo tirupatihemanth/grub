@@ -195,10 +195,10 @@ index 5c0a52c..fea65da 100644
  grub_install_register_efi (grub_device_t efidir_grub_dev,
  			   const char *efifile_path,
 diff --git a/util/grub-install.c b/util/grub-install.c
-index e75eb95..a03907e 100644
+index 0602465..1b5282e 100644
 --- a/util/grub-install.c
 +++ b/util/grub-install.c
-@@ -1228,7 +1228,18 @@ main (int argc, char *argv[])
+@@ -1223,7 +1223,18 @@ main (int argc, char *argv[])
  
    if (platform == GRUB_INSTALL_PLATFORM_POWERPC_IEEE1275)
      {

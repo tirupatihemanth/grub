@@ -1,6 +1,6 @@
 From: Heinrich Schuchardt <xypron.glpk@gmx.de>
 Date: Fri, 29 Jan 2021 07:36:42 +0100
-Subject: [PATCH] efi: EFI Device Tree Fixup Protocol
+Subject: efi: EFI Device Tree Fixup Protocol
 
 Device-trees are used to convey information about hardware to the operating
 system. Some of the properties are only known at boot time. (One example of

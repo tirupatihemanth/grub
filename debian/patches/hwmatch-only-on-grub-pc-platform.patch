@@ -31,10 +31,10 @@ Last-Update: 2020-08-20
  1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index 0cea76b..041521c 100644
+index f48a74b..c47a8bb 100644
 --- a/util/grub.d/10_linux.in
 +++ b/util/grub.d/10_linux.in
-@@ -262,7 +262,9 @@ else
+@@ -257,7 +257,9 @@ else
    cat << EOF
  if [ "\${recordfail}" != 1 ]; then
    if [ -e \${prefix}/gfxblacklist.txt ]; then

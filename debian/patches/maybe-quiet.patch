@@ -351,7 +351,7 @@ index b946c83..1b8b91b 100644
  	}
        if (autobooted)
 diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index b9f22c0..e04a823 100644
+index 19a2251..7ef8672 100644
 --- a/util/grub.d/10_linux.in
 +++ b/util/grub.d/10_linux.in
 @@ -21,6 +21,7 @@ prefix="@prefix@"
@@ -362,7 +362,7 @@ index b9f22c0..e04a823 100644
  
  . "$pkgdatadir/grub-mkconfig_lib"
  
-@@ -159,20 +160,28 @@ linux_entry ()
+@@ -154,20 +155,28 @@ linux_entry ()
      fi
      printf '%s\n' "${prepare_boot_cache}" | sed "s/^/$submenu_indentation/"
    fi

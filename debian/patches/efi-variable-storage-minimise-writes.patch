@@ -871,10 +871,10 @@ index fea65da..ea4a6aa 100644
  grub_install_register_efi (grub_device_t efidir_grub_dev,
  			   const char *efifile_path,
 diff --git a/util/grub-install.c b/util/grub-install.c
-index bdcc6a6..68c5839 100644
+index e15611c..2f5031c 100644
 --- a/util/grub-install.c
 +++ b/util/grub-install.c
-@@ -2006,7 +2006,7 @@ main (int argc, char *argv[])
+@@ -1988,7 +1988,7 @@ main (int argc, char *argv[])
  					       "\\System\\Library\\CoreServices",
  					       efi_distributor);
  	      if (ret)
@@ -883,7 +883,7 @@ index bdcc6a6..68c5839 100644
  				 strerror (ret));
  	    }
  
-@@ -2054,7 +2054,7 @@ main (int argc, char *argv[])
+@@ -2036,7 +2036,7 @@ main (int argc, char *argv[])
  	  ret = grub_install_register_efi (efidir_grub_dev,
  					   efifile_path, efi_distributor);
  	  if (ret)
