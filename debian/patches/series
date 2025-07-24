@@ -68,6 +68,7 @@ fdt-device-tree-fixup-protocol.patch
 upstream/fs-xfs-Propagate-incorrect-inode-error-from-grub_xfs_read.patch
 upstream/fs-xfs-Handle-root-inode-read-failure-in-grub_xfs_mount.patch
 upstream/zfs-fix-LINUX_ROOT_DEVICE-when-grub-probe-fails.patch
+upstream/Check-out-missing-distfiles-from-upstream-git-branch.patch
 install-signed.patch
 grub-install-extra-removable.patch
 grub-install-removable-shim.patch
