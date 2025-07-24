@@ -94,13 +94,6 @@ grub-xen*.maintscript
 grub-xen-bin
 grub-xen-dbg
 grub-xen-host
-grub-yeeloong
-grub-yeeloong*.dirs
-grub-yeeloong*.install
-grub-yeeloong*.links
-grub-yeeloong*.maintscript
-grub-yeeloong-bin
-grub-yeeloong-dbg
 grub2
 grub2-common
 prep-bootdev

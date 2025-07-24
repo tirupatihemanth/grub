@@ -749,10 +749,6 @@ case "$1" in
         esac
       ;;
 
-      grub-yeeloong)
-        run_grub_install --target=mipsel-loongson
-      ;;
-
       grub-xen)
         # Install for x86_64 regardless of arch, since a 32-bit userspace can still boot with a 64-bit kernel.
         mkdir -p /boot/xen
