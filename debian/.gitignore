@@ -45,13 +45,6 @@ grub-efi-ia32*.maintscript
 grub-efi-ia32-bin
 grub-efi-ia32-dbg
 grub-efi-ia32-signed-template
-grub-efi-ia64
-grub-efi-ia64*.dirs
-grub-efi-ia64*.install
-grub-efi-ia64*.links
-grub-efi-ia64*.maintscript
-grub-efi-ia64-bin
-grub-efi-ia64-dbg
 grub-emu
 grub-emu*.dirs
 grub-emu*.install

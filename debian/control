@@ -28,13 +28,13 @@ Build-Depends: debhelper-compat (= 13),
  liblzo2-dev,
  lzop,
  dosfstools [any-i386 any-amd64 any-arm64],
- squashfs-tools [any-i386 any-arm any-amd64 any-arm64 any-ia64 any-loong64 any-riscv64],
+ squashfs-tools [any-i386 any-arm any-amd64 any-arm64 any-loong64 any-riscv64],
  wamerican,
  libparted-dev [any-powerpc any-ppc64 any-ppc64el],
  pkgconf,
  bash-completion,
- libefiboot-dev [i386 amd64 ia64 x32 armel armhf arm64 riscv64 loong64],
- libefivar-dev [i386 amd64 ia64 x32 armel armhf arm64 riscv64 loong64],
+ libefiboot-dev [i386 amd64 x32 armel armhf arm64 riscv64 loong64],
+ libefivar-dev [i386 amd64 x32 armel armhf arm64 riscv64 loong64],
 Build-Conflicts: autoconf2.13, libzfs-dev, libnvpair-dev
 Standards-Version: 3.9.6
 Homepage: https://www.gnu.org/software/grub/
@@ -62,9 +62,9 @@ Description: GRand Unified Bootloader, version 2 (dummy package)
  This is a dummy transitional package that depends on grub-coreboot.
 
 Package: grub-efi
-Architecture: any-i386 any-amd64 any-arm64 any-ia64 any-arm any-riscv64 any-loong64
+Architecture: any-i386 any-amd64 any-arm64 any-arm any-riscv64 any-loong64
 Pre-Depends: ${misc:Pre-Depends}
-Depends: ${misc:Depends}, grub-efi-ia32 (= ${binary:Version}) [any-i386], grub-efi-amd64 (= ${binary:Version}) [any-amd64], grub-efi-arm64 (= ${binary:Version}) [any-arm64], grub-efi-ia64 (= ${binary:Version}) [any-ia64], grub-efi-arm (= ${binary:Version}) [any-arm], grub-efi-riscv64 (= ${binary:Version}) [any-riscv64], grub-efi-loong64 (= ${binary:Version}) [any-loong64]
+Depends: ${misc:Depends}, grub-efi-ia32 (= ${binary:Version}) [any-i386], grub-efi-amd64 (= ${binary:Version}) [any-amd64], grub-efi-arm64 (= ${binary:Version}) [any-arm64], grub-efi-arm (= ${binary:Version}) [any-arm], grub-efi-riscv64 (= ${binary:Version}) [any-riscv64], grub-efi-loong64 (= ${binary:Version}) [any-loong64]
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (dummy package)
  This is a dummy package that depends on the grub-efi-$ARCH package most likely
@@ -74,7 +74,7 @@ Package: grub2-common
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}, gettext-base
 Recommends: os-prober
-Suggests: multiboot-doc, grub-emu [any-i386 any-amd64 any-powerpc], mtools [any-i386 any-amd64 any-ia64 any-arm any-arm64 riscv64 any-loong64], xorriso, desktop-base, console-setup
+Suggests: multiboot-doc, grub-emu [any-i386 any-amd64 any-powerpc], mtools [any-i386 any-amd64 any-arm any-arm64 riscv64 any-loong64], xorriso, desktop-base, console-setup
 Replaces: grub, grub-legacy, grub-common
 Breaks: grub-legacy (<< 0.97-83~), grub-common (<< 2.14~)
 Multi-Arch: foreign
@@ -399,76 +399,6 @@ Depends: ${misc:Depends}
 Description: GRand Unified Bootloader, version 2 (EFI-AMD64 signing template)
  This package contains template files for grub-efi-amd64-signed.
  This is only needed for Secure Boot signing.
-
-Package: grub-efi-ia64-bin
-Architecture: any-ia64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-ia64-unsigned
-Multi-Arch: foreign
-XB-Efi-Vendor: ${efi:Vendor}
-Recommends: grub-efi-ia64-unsigned
-Description: GRand Unified Bootloader, version 2 (IA64 modules)
- GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
- cleaner design than its predecessors, and provides the following new features:
- .
-  - Scripting in grub.cfg using BASH-like syntax.
-  - Support for modern partition maps such as GPT.
-  - Modular generation of grub.cfg via update-grub.  Packages providing GRUB
-    add-ons can plug in their own script rules and trigger updates by invoking
-    update-grub.
- .
- This package contains GRUB modules that have been built for use on IA64.
- It can be installed in parallel with other flavours, but will not
- automatically install GRUB as the active boot loader nor automatically
- update grub.cfg on upgrade unless grub-efi-ia64 is also installed.
-
-Package: grub-efi-ia64-unsigned
-Architecture: any-ia64
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version})
-Multi-Arch: foreign
-XB-Efi-Vendor: ${efi:Vendor}
-Description: GRand Unified Bootloader, version 2 (IA64 images)
- GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
- cleaner design than its predecessors, and provides the following new features:
- .
-  - Scripting in grub.cfg using BASH-like syntax.
-  - Support for modern partition maps such as GPT.
-  - Modular generation of grub.cfg via update-grub.  Packages providing GRUB
-    add-ons can plug in their own script rules and trigger updates by invoking
-    update-grub.
- .
- This package contains GRUB images that have been built for use on IA64.
- It can be installed in parallel with other flavours, but will not
- automatically install GRUB as the active boot loader nor automatically
- update grub.cfg on upgrade unless grub-efi-ia64 is also installed.
-
-Package: grub-efi-ia64-dbg
-Section: debug
-Architecture: any-ia64
-Depends: ${misc:Depends}, grub-efi-ia64-bin (= ${binary:Version}), grub2-common (= ${binary:Version})
-Multi-Arch: foreign
-Description: GRand Unified Bootloader, version 2 (IA64 debug files)
- This package contains debugging files for grub-efi-ia64-bin.  You only need
- these if you are trying to debug GRUB using its GDB stub.
-
-Package: grub-efi-ia64
-Architecture: any-ia64
-Pre-Depends: ${misc:Pre-Depends}
-Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (= ${binary:Version}), grub-efi-ia64-bin (= ${binary:Version}), ucf
-Conflicts: elilo
-Multi-Arch: foreign
-Description: GRand Unified Bootloader, version 2 (IA64 version)
- GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
- cleaner design than its predecessors, and provides the following new features:
- .
-  - Scripting in grub.cfg using BASH-like syntax.
-  - Support for modern partition maps such as GPT.
-  - Modular generation of grub.cfg via update-grub.  Packages providing GRUB
-    add-ons can plug in their own script rules and trigger updates by invoking
-    update-grub.
- .
- This is a dependency package for a version of GRUB that has been built for
- use on IA64.  Installing this package indicates that this version of GRUB
- should be the active boot loader.
 
 Package: grub-efi-arm-bin
 Architecture: any-arm
@@ -956,7 +886,7 @@ Description: GRand Unified Bootloader, version 2 (Xen host version)
 Package: grub-theme-starfield
 # Could be Architecture: any, but in practice this package is useless in a
 # utilities-only build.
-Architecture: any-i386 any-amd64 any-powerpc any-ppc64 any-ppc64el any-sparc any-sparc64 any-mipsel any-ia64 any-arm any-arm64 any-riscv64 any-loong64
+Architecture: any-i386 any-amd64 any-powerpc any-ppc64 any-ppc64el any-sparc any-sparc64 any-mipsel any-arm any-arm64 any-riscv64 any-loong64
 Depends: ${misc:Depends}, grub2-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader, version 2 (starfield theme)
