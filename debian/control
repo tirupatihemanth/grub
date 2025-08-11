@@ -77,6 +77,7 @@ Recommends: os-prober
 Suggests: multiboot-doc, grub-emu [any-i386 any-amd64 any-powerpc], mtools [any-i386 any-amd64 any-arm any-arm64 riscv64 any-loong64], xorriso, desktop-base, console-setup
 Replaces: grub, grub-legacy, grub-common
 Breaks: grub-legacy (<< 0.97-83~), grub-common (<< 2.14~)
+Provides: grub-common (= ${binary:Version})
 Multi-Arch: foreign
 Description: GRand Unified Bootloader (common files for version 2)
  This package contains common files shared by the distinct flavours of GRUB.
