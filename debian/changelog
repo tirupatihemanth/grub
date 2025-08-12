@@ -1,3 +1,45 @@
+grub2 (2.14~git20250718.0e36779-1) experimental; urgency=medium
+
+  [ Mate Kukri ]
+  * Import git snapshot of upcoming GRUB 2.14 upstream release
+  * d/patches: rebase patches for 2.14 git snapshot
+  * d/rules: add erofs_test to XFAIL test
+  * peimage: add NX support, fix some bugs (LP: #2104316)
+  * Fix ipconfig2 route table parsing (LP: #2088181)
+
+  [ Luca Boccassi ]
+  * efi images: enable 'bli' module
+
+  [ Graham Inggs ]
+  * debian/control: mark qemu-system build-dependency <!nocheck>
+
+  [ Pascal Hambourg ]
+  * debian/grub.d/05_debian_theme: quote background image pathname in output
+
+  [ Mate Kukri ]
+  * Resolve zfs root identification (Closes: #848945)
+  * Check out missing distfiles from upstream git branch
+  * d/build-efi-images: Remove filesystems no longer allowed under lockdown
+  * debian: Remove references to dead ports kfreebsd-* and kopensolaris-*
+  * d/control: Sync dependencies of grub-efi-{riscv64,loong64} with grub-efi-*
+  * d/control: Clean up package relations
+  * debian: Tanglu is a dead distro, drop references to it
+  * debian: Get rid of non-systemd init scripts
+  * debian: Merge grub-common into grub2-common
+  * debian: Get rid of update-grub script for grub-legacy
+  * debian: Remove support for the yeeloong target
+  * Remove support for WUBI (Windows Based Ubuntu Installer)
+  * debian/patches: Drop a number of obsolete patches
+  * Add "noescape" argument to cmdline creation (LP: #2112179)
+  * d/control: Cleanup more package relations
+  * Remove IA64 support
+  * Remove old maintscripts
+  * d/postinst.in: remove grub legacy related functionality
+  * Add Provides grub-common to merged grub2-common
+  * Update Debian specific SBAT line to grub.debian14 for forky
+
+ -- Mate Kukri <mate.kukri@canonical.com>  Tue, 12 Aug 2025 11:51:55 +0100
+
 grub2 (2.12-9) unstable; urgency=medium
 
   * Apply patch by Ben Hutchings to not strip .exec or .image files
