@@ -1,0 +1,49 @@
+From: James Addison <jay@jp-hosting.net>
+Date: Tue, 01 Oct 2024 22:36:39 +0100
+Subject: grub2: build rescue ISO reproducibly
+
+Extend the xorriso command-line invocation to configure a specific
+timestamp for all files during creation of Grub rescue ISO images.
+
+The timestamp to use is read from the SOURCE_DATE_EPOCH environment
+variable when it is set.
+
+Bug-Debian: https://bugs.debian.org/787795
+---
+--- a/util/grub-mkrescue.c
++++ b/util/grub-mkrescue.c
+@@ -576,7 +576,13 @@
+   {
+     time_t tim;
+     struct tm *tmm;
+-    tim = time (NULL);
++    /* https://reproducible-builds.org/docs/source-date-epoch/ */
++    char *source_date_epoch;
++    /* This assumes that the SOURCE_DATE_EPOCH environment variable will contain
++       a correct, positive integer in the time_t range */
++    if ((source_date_epoch = getenv("SOURCE_DATE_EPOCH")) == NULL ||
++        (tim = (time_t)strtoll(source_date_epoch, NULL, 10)) <= 0)
++            time(&tim);
+     tmm = gmtime (&tim);
+     iso_uuid = xmalloc (55);
+     grub_snprintf (iso_uuid, 50,
+@@ -600,6 +606,19 @@
+     xorriso_push (uuid_out);
+     free (uuid_out);
+   }
++  {
++    char *uuid_out = xmalloc (strlen (iso_uuid) + 1);
++    char *optr;
++    const char *iptr;
++    optr = grub_stpcpy (uuid_out, "");
++    for (iptr = iso_uuid; *iptr; iptr++)
++      if (*iptr != '-')
++	*optr++ = *iptr;
++    *optr = '\0';
++    xorriso_push ("--set_all_file_dates");
++    xorriso_push (uuid_out);
++    free (uuid_out);
++  }
+ 
+   /* build BIOS core.img.  */
+   if (source_dirs[GRUB_INSTALL_PLATFORM_I386_PC])
